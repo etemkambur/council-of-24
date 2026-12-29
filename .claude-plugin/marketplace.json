@@ -1,7 +1,7 @@
 {
-  "name": "konsey-council",
+  "name": "council-of-24",
   "owner": { "name": "Etem" },
   "plugins": [
-    { "name": "konsey", "source": "./", "description": "Council of 24 inner voices for decisions and ideas (English + Turkish)." }
+    { "name": "council", "source": "./", "description": "Council of 24 inner voices for decisions and ideas (English + Turkish)." }
   ]
 }

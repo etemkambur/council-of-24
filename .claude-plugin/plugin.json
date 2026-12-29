@@ -1,5 +1,5 @@
 {
-  "name": "konsey",
+  "name": "council",
   "version": "1.0.0",
   "description": "A council of 24 inner voices (4x6), inspired by Disco Elysium, that scales with the weight of your decision. English and Turkish.",
   "hooks": {

@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
-"""Konsey / Council: deterministic state, cooling (no domination) and living evolution. Standard library only.
+"""Council of 24: deterministic state, cooling (no domination) and living evolution. Standard library only.
 
-EN: python konsey_state.py --lang en status | record --voices SCALPEL,EAR --level 2 --topic "..." | evolve --section hits --note "..."
-TR: python konsey_state.py status | record --voices NEŞTER,KULAK --level 2 --topic "..." | evolve --section isabet --note "..."
-A session ends by itself after 6 quiet hours. Records live in ~/.konsey (or KONSEY_HOME), so plugin updates never touch them. Both languages share one state file.
+EN: python council_state.py --lang en status | record --voices SCALPEL,EAR --level 2 --topic "..." | evolve --section hits --note "..."
+TR: python council_state.py status | record --voices NEŞTER,KULAK --level 2 --topic "..." | evolve --section isabet --note "..."
+A session ends by itself after 6 quiet hours. Records live in ~/.council-of-24 (or COUNCIL24_HOME), so plugin updates never touch them. Both languages share one state file.
 """
 
 from __future__ import annotations
@@ -24,8 +24,8 @@ if hasattr(sys.stdout, "reconfigure"):
 if hasattr(sys.stderr, "reconfigure"):
     sys.stderr.reconfigure(encoding="utf-8", errors="replace")
 
-STATE_DIR = Path(os.environ.get("KONSEY_HOME") or Path.home() / ".konsey")
-STATE_FILE = STATE_DIR / "konsey_state.json"
+STATE_DIR = Path(os.environ.get("COUNCIL24_HOME") or Path.home() / ".council-of-24")
+STATE_FILE = STATE_DIR / "council_state.json"
 ARCHIVE_FILE = STATE_DIR / "evrim_arsiv.md"
 EVRIM_FILE = STATE_DIR / "evrim.md"
 
@@ -422,7 +422,7 @@ def append_archive(archived: list[tuple[str, str]]) -> None:
     stamp = today_str()
     if not ARCHIVE_FILE.exists():
         initial = (
-            "# Konsey / Council — evrim arşivi, evolution archive\n\n"
+            "# Council of 24 — evrim arşivi, evolution archive\n\n"
             + m("> `evrim.md` 30 satırı aşınca en eski maddeler kayıpsız buraya taşınır.", "> When `evrim.md` passes 30 lines, the oldest entries move here without loss.")
             + "\n\n"
         )
@@ -515,10 +515,10 @@ def cmd_reset_session(args: argparse.Namespace) -> int:
 
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(
-        prog="konsey_state.py",
-        description="Konsey / Council: cooling, status and living evolution.",
+        prog="council_state.py",
+        description="Council of 24: cooling, status and living evolution.",
     )
-    parser.add_argument("--lang", choices=["tr", "en"], default=os.environ.get("KONSEY_LANG", "tr"), help="Output language / cikti dili (default: tr)")
+    parser.add_argument("--lang", choices=["tr", "en"], default=os.environ.get("COUNCIL24_LANG", "tr"), help="Output language / cikti dili (default: tr)")
     sub = parser.add_subparsers(dest="command", required=True)
 
     p_rec = sub.add_parser("record", help="Record the voices of a round / turu kaydet.")
@@ -535,7 +535,7 @@ def build_parser() -> argparse.ArgumentParser:
     p_stat.add_argument("--top", type=int, default=6, help="How many rested voices / kac dinlenmis ses.")
     p_stat.set_defaults(func=cmd_status)
 
-    p_evo = sub.add_parser("evolve", help="Add a lesson to ~/.konsey/evrim.md / ogrenim ekle.")
+    p_evo = sub.add_parser("evolve", help="Add a lesson to ~/.council-of-24/evrim.md / ogrenim ekle.")
     p_evo.add_argument(
         "--section",
         required=True,

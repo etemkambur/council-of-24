@@ -1,4 +1,4 @@
-# Konsey — a council of 24 inner voices
+# Council of 24 — inner voices for your decisions
 
 **English** · [Türkçe](README.tr.md)
 
@@ -17,7 +17,7 @@ Arbiter: Choose one system and you gain a finished demo, you pay with a thinner 
 - **Scales by itself.** Routine work gets no voice at all, a light idea one, a design choice 2–3, a real fork in the road 4–6 or more.
 - **Voices with brakes.** Every voice has a reflex (what it looks for) and a nonsense brake (when it must stay silent), so it does not turn into a parody.
 - **No favourites.** A small script counts who spoke lately and gives rested voices room. It makes no model calls.
-- **Learns your taste.** Up to 30 lines of lessons are kept in `~/.konsey/evrim.md` on your computer. Updates of the plugin never touch that folder.
+- **Learns your taste.** Up to 30 lines of lessons are kept in `~/.council-of-24/evrim.md` on your computer. Updates of the plugin never touch that folder.
 - **Two languages.** English and Turkish, with their own voice names. It answers in the language you write in.
 - Swearing is written into some characters but **off** until you allow it.
 
@@ -26,21 +26,22 @@ Arbiter: Choose one system and you gain a finished demo, you pay with a thinner 
 
 1. Open a terminal and install the plugin:
    ```text
-   claude plugin marketplace add etemkambur/konsey-council
-   claude plugin install konsey@konsey-council
+   claude plugin marketplace add etemkambur/council-of-24
+   claude plugin install council@council-of-24
    ```
    Inside a running Claude Code session the same commands start with `/plugin` instead of `claude plugin`.
 2. Start a **new** session with `claude`.
 3. Try it: `Put this on the council table: should I learn Unity or Unreal first?` Several voices with labels such as `[MIND · …]` should answer.
 
-If no voice speaks, type `/konsey:konsey` once. Routine work gets no voice on purpose.
+If no voice speaks, type `/council:council` once. Routine work gets no voice on purpose.
 
-**Other agents:** download this repository (green **Code** button → Download ZIP) and copy `skills/konsey` into the skills folder of your agent. There the council only speaks when you call it, because the "always on" reminder is a Claude Code hook.
+**Other agents:** download this repository (green **Code** button → Download ZIP) and copy `skills/council` into the skills folder of your agent. There the council only speaks when you call it, because the "always on" reminder is a Claude Code hook.
 
 ## Use
 - `Put this decision on the council table: …`
 - `Scalpel and Ear, look at this idea.` — only those two speak
 - `Full council: …` — 5–8+ voices
+- `/council:council …` — the short way to call it yourself
 - `Voices off` — silence for the rest of the session
 
 ## Limits
@@ -55,7 +56,7 @@ Two AI agents that had never seen the skill used it in made-up conversations, on
 - These were short conversations. How the council behaves over weeks of use, and with models other than Claude, has not been measured.
 
 ## Update
-`claude plugin marketplace update konsey-council` and then `claude plugin update konsey@konsey-council`. Your own records in `~/.konsey` stay.
+`claude plugin marketplace update council-of-24` and then `claude plugin update council@council-of-24`. Your own records in `~/.council-of-24` stay.
 
 ## License
 [MIT](LICENSE). Character names in the "DNA" columns belong to their owners; they are used only as short references to describe a tone.
