@@ -1,0 +1,7 @@
+{
+  "name": "konsey-council",
+  "owner": { "name": "Etem" },
+  "plugins": [
+    { "name": "konsey", "source": "./", "description": "Council of 24 inner voices for decisions and ideas (English + Turkish)." }
+  ]
+}

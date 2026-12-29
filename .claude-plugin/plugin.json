@@ -1,0 +1,19 @@
+{
+  "name": "konsey",
+  "version": "1.0.0",
+  "description": "A council of 24 inner voices (4x6), inspired by Disco Elysium, that scales with the weight of your decision. English and Turkish.",
+  "hooks": {
+    "SessionStart": [
+      {
+        "matcher": "startup|resume|clear|compact",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "cat \"${CLAUDE_PLUGIN_ROOT}/rules/gate.md\"",
+            "timeout": 10
+          }
+        ]
+      }
+    ]
+  }
+}
